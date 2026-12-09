@@ -181,6 +181,7 @@ async function _startPeer(initiator) {
   else pc.ondatachannel = (e) => setupDC(e.channel);
 }
 async function onSignal({ type, data }) {
+  if (S.ready) await S.ready;
   const pc = S.pc; if (!pc) return;
   try {
     if (type === 'offer') { await pc.setRemoteDescription(data); await pc.setLocalDescription(await pc.createAnswer()); S.socket.emit('signal', { type: 'answer', data: pc.localDescription }); }
