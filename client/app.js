@@ -3,7 +3,7 @@ import { io } from 'https://cdn.socket.io/4.7.5/socket.io.esm.min.js';
 import QRCode from 'https://cdn.jsdelivr.net/npm/qrcode@1.5.3/+esm';
 import jsQR from 'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/+esm';
 
-const C = window.CFG, sb = createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY);
+const C = window.CFG, sb = createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY, { auth: { lock: async (_name, _timeout, fn) => await fn() } });
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmt = (b) => b < 1024 ? b + ' B' : b < 1048576 ? (b / 1024).toFixed(1) + ' KB' : b < 1073741824 ? (b / 1048576).toFixed(1) + ' MB' : (b / 1073741824).toFixed(2) + ' GB';
