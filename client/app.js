@@ -171,8 +171,8 @@ async function connect(app, q) {
 // ---------- WebRTC ----------
 const CH = 32 * 1024;
 function teardownPeer() { try { S.dc?.close(); S.pc?.close(); } catch {} S.pc = S.dc = null; S.pending = []; }
-async function startPeer(initiator) {
-  teardownPeer();
+function startPeer(initiator) { teardownPeer(); S.ready = _startPeer(initiator); return S.ready; }
+async function _startPeer(initiator) {
   let iceServers = [{ urls: 'stun:stun.l.google.com:19302' }]; try { iceServers = (await (await api('/api/ice')).json()).iceServers; } catch {}
   const pc = (S.pc = new RTCPeerConnection({ iceServers }));
   pc.onicecandidate = (e) => e.candidate && S.socket?.emit('signal', { type: 'ice', data: e.candidate });
