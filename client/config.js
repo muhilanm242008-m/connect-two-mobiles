@@ -1,5 +1,5 @@
 window.CFG = {
-  API_URL: 'http://localhost:4000',
-  SUPABASE_URL: 'https://inmvhktxwtnnyqcxhupo.supabase.co',
+API_URL: 'https://connect-two-mobiles.onrender.com',  
+ SUPABASE_URL: 'https://inmvhktxwtnnyqcxhupo.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_pO6FoIv4rDaWi4lEnrntsw_kvfN2pzo'
 };
