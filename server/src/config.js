@@ -2,7 +2,7 @@ import 'dotenv/config';
 const list = (v) => (v || '').split(',').map((s) => s.trim()).filter(Boolean);
 export const config = {
   port: Number(process.env.PORT) || 4000,
-  corsOrigins: list(process.env.CORS_ORIGINS),
+ corsOrigins: list(process.env.CORS_ORIGINS).map((s) => s.replace(/^["']|["']$/g, '').replace(/\/+$/, '')),
   supabaseUrl: process.env.SUPABASE_URL,
   supabaseKey: process.env.SUPABASE_SERVICE_ROLE_KEY,
   roomTtlMs: (Number(process.env.ROOM_TTL_SECONDS) || 300) * 1000,
