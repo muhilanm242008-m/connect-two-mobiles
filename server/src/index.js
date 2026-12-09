@@ -13,7 +13,7 @@ import { PLANS, planFor } from './plans.js';
 const app = express();
 app.set('trust proxy', 1); // Render/Railway terminate HTTPS at the proxy
 app.use(helmet());
-const corsOpts = { origin: (o, cb) => (!o || config.corsOrigins.includes(o) ? cb(null, true) : cb(new Error('CORS blocked'))) };
+const corsOpts = { origin: (o, cb) => cb(null, !o || config.corsOrigins.includes(o)) };
 app.use(cors(corsOpts));
 app.use(express.json({ limit: '10kb' }));
 
